@@ -1,0 +1,356 @@
+<!---------- screen Loader ------------------------------>
+<ngx-ui-loader></ngx-ui-loader>
+<!------------------------------------------------------->
+
+<!----------------------------header Component--------------------------->
+<div class="header-container">
+   <!--- <div class="close">&times;</div>----->
+    <div class="header-text">How much can I borrow?</div>
+    <!-- <svg  [cIcon]="icons.cilArrowLeft" size="lg" title="Left Arrow"  class="arrow" ></svg> -->
+     <mat-icon *ngIf="showbackarrow" class="arrow" (click)="goback()">arrow_back</mat-icon>
+    <div class="header-line"></div>
+  </div>
+<!------------------------------------------------------------------------------------->
+
+
+<!-----------------------------Progresss Bar-------------------------------------------->
+<diV style="margin: 5rem;">
+<div style="margin-top: 5rem;">
+<!-- <mat-progress-bar mode="determinate"
+                  class="thick-progress-bar"
+                  [value]="stepsize">
+</mat-progress-bar> -->
+<c-progress *ngIf="!hasresult">
+<c-progress-bar class="thick-progress-bar"
+                  [value]="stepsize"  [ngStyle]="vars"></c-progress-bar>
+</c-progress>
+
+
+<!------------------------------------------------------------------------------------------------>
+
+<!----------Description----------------------------------------------------------------------------------->
+<div *ngIf="step===0" class="container" style="margin: 5rem auto; max-width: 600px; text-align: center; font-family: Arial, sans-serif; color: #333;">
+  <div class="label" style="font-size: 1.2rem; font-weight: bold; margin-bottom: 2rem;">
+    To check your loan eligibility, make sure you have the following ready
+  </div>
+
+  <div style="display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 2rem;">
+    <img src="assets/money_bag_24dp_E3E_FILL0_wght400_GRAD0_opsz24.png" alt="Income Icon" style="width: 32px; height: 32px;" />
+    <label class="label" style="font-size: 1rem;">Income details</label>
+  </div>
+
+  <div style="font-size: 0.95rem; line-height: 1.6; color: #444;">
+    <p>
+      It only takes less than a minute to see your result.<br>
+      At the end, you’ll find out if your loan is likely to be <strong>approved</strong> or <strong>not approved</strong>, 
+      based on the information you provide.
+    </p>
+    <p style="font-size: 0.85rem; color: gray; margin-top: 1rem;">
+      Note: This is an instant estimate. Final approval is subject to further checks and documentation.
+    </p>
+  </div>
+    <div class="continue_buton" style="
+    margin-top: 6rem; font-size: 0px;">
+    <button class="button" type="submit" (click)="Proceed()">Click to proceed</button>
+  </div>
+</div>
+
+<!------------------------------------------------------------------------------------------------------------------------------------>
+
+
+<!--------------------------------Date of birth--------------------------------------------------------------------------------------->
+
+<div *ngIf="this.step===1" class="dataofbirth" style="margin: 5rem auto; max-width: 600px; text-align: center; font-family: Arial, sans-serif; color: #333;">
+  <div class="birthdate">
+    <label for="dob" style="  font-family: Arial, Helvetica, sans-serif;
+">Date of Birth </label><br><br>
+    <input type="date" id="dob" [max]="today" [(ngModel)]="dateofbirth" (change)="datecalculate()" style="padding: 10px; width: 60%; border-radius: 6px; border: 1px solid #ccc; font-size: 16px;  font-family: Arial, Helvetica, sans-serif;
+">
+    <p id="ageDisplay" *ngIf="loaneligible" style="margin-top: 1rem; font-weight: bold; color:red"> *minmum 18 years required to move forward</p>
+  </div>
+   <div class="continue_buton" style="
+    margin-top: 6rem; font-size: 0px;">
+    <button class="button" type="submit" (click)="Proceed()" [disabled]="loaneligible || this.dateofbirth==null ">Continue</button>
+  </div>
+</div>
+</div>
+<!--------------------------------------------------------------------------------------------------------------------------------------------------------------------------->
+
+<!-----------------------Dependents------------------------------------------------------------------------------------------------------------------->
+<div *ngIf="step === 2" class="dependents-section" style="
+    margin-top: 5rem;">
+  <div class="label">
+    <label>Choose No of Dependents</label>
+  </div>
+ 
+  <div class="dropdown">
+    <mat-form-field appearance="fill" class="custom-form-field">
+      <mat-select [(ngModel)]="no_of_dependents_seleted" placeholder="Select dependents">
+        <mat-option *ngFor="let x of no_of_dependents" [value]="x">{{ x }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="continue-button" style="margin-top: 6rem;">
+    <button class="button" (click)="continue()" [disabled]="no_of_dependents_seleted==null">Continue</button>
+  </div>
+</div>
+<!----------------------------------------------------------------------------------------------------------------------------------------------------------------->
+
+
+<!---------------------------------------------------Graduated----------------------------------------------------------------------------------------------------->
+<div *ngIf="step===3" style="    margin-left: 20rem;
+    margin-top: 5rem;">
+    <div class="label" style="margin-left: 15rem;">
+    <label>Are u graduated</label>
+    </div>
+   <div class="choice-container" style="    margin-left: -331px;">
+  <div
+    class="choice"
+    [ngClass]="graduated_detail === 'yes' ? 'selected' : ''"
+    (click)="selectgraduate('yes')"
+  >
+    <span *ngIf="graduated_detail === 'yes'" class="tick">&#10003;</span>
+    Yes
+  </div>
+  <div
+    class="choice"
+    [ngClass]="graduated_detail === 'no' ? 'selected' : ''"
+    (click)="selectgraduate('no')"
+  >
+    <span *ngIf="graduated_detail === 'no'" class="tick">&#10003;</span>
+    No
+  </div>
+</div>
+  <div class="continue_buton" style="margin-left: 17rem;
+    margin-top: 6rem;">
+    <button class="button" type="submit" [disabled]="graduated_detail === ''" [matTooltip]="graduated_detail === '' ? 'Please select an option first' : ''"
+  matTooltipPosition="above"  (click)="continue()">Continue</button>
+  </div>
+</div>
+
+<!--------------------------------------------------------------------------------------------------------------------------------------------------------------->
+
+
+<!--------------------------------------------Self Employed----------------------------------------------------->
+<div *ngIf="step===4" class="self_employed" style="    margin-left: 23rem;
+    margin-top: 5rem;">
+    <div class="label"  style="margin-left: 15rem;">
+        <label>Are u Self Employed</label>
+        </div>
+       <div class="choice-container" style="    margin-left: -331px;">
+  <div
+    class="choice"
+    [ngClass]="self_employeddetail === 'yes' ? 'selected' : ''"
+    (click)="selectemployeed('yes')"
+  >
+    <span *ngIf="self_employeddetail === 'yes'" class="tick">&#10003;</span>
+    Yes
+  </div>
+  <div
+    class="choice"
+    [ngClass]="self_employeddetail === 'no' ? 'selected' : ''"
+    (click)="selectemployeed('no')"
+  >
+    <span *ngIf="self_employeddetail === 'no'" class="tick">&#10003;</span>
+    No
+  </div>
+</div>
+      <div class="continue_buton" style="margin-left: 16rem;
+    margin-top: 6rem;">
+        <button class="button" type="submit"  [disabled]="self_employeddetail === ''" [matTooltip]="self_employeddetail === '' ? 'Please select an option first' : ''"
+  matTooltipPosition="above" (click)="continue()">Continue</button>
+      </div>
+</div>
+<!------------------------------------------------------------------------------------------------------------------------>
+
+
+<!--------------------------------------------------Asset Details--------------------------------------------------------------------------->
+<diV *ngIf="step===5" class="income_annum" style="    margin-left: 20rem;
+    margin-top: 5rem;">
+    <div class="label">
+    <label>Enter Annual Income<span style="color: red;">*</span>  
+      <mat-icon class="infotooltip"    matTooltip="Enter your total gross annual income before taxes."  matTooltipPosition="after">info</mat-icon></label>
+   
+    <input type="number" 
+        class="annual_income" 
+        [(ngModel)]="Annualincome" 
+        (input)="onInputChange('annualincome');handleNumericInput($event, 'Annualincome', 10000000)"
+        pattern="[0-9]*"
+        required >
+    <p *ngIf="annualincomeempty"   style="color:red;    font-size: small;
+">*this field is required to fill</p>
+
+    </div>
+    <div class="label">
+      <label>Enter CIBIL Score<span style="color: red;">*</span> <mat-icon class="infotooltip"   
+         matTooltip="Enter your latest CIBIL credit score (typically between 300 and 900)."  matTooltipPosition="after">info</mat-icon></label>
+      <input type="number" pattern="[0-9]*" [(ngModel)]="cibilscore" (input)="onInputChange('cibilscore');handleNumericInput($event, 'cibilscore', 999)">
+      <p *ngIf="cibilscoreempty"   style="color:red;    font-size: small;
+">*this field is required to fill</p>
+    </div>
+
+    <div class="label">
+      <label>Enter Residential Asset Value<span style="color: red;">*</span> <mat-icon class="infotooltip"  
+         matTooltip="Enter the estimated current value of any residential properties you own."  matTooltipPosition="after">info</mat-icon></label>
+      <input type="number" pattern="[0-9]*" [(ngModel)]="residentialassetvalue" required (input)="onInputChange('residentialassetvalue');handleNumericInput($event, 'residentialassetvalue', 10000000)">
+           <p *ngIf="residentialassetvalueempty"   style="color:red;    font-size: small;
+">*this field is required to fill</p>
+
+    </div>
+
+     <div class="label">
+      <label>Enter Commercial Asset Value<span style="color: red;">*</span> <mat-icon class="infotooltip"   
+         matTooltip="Enter the value of any commercial properties or assets you possess."  matTooltipPosition="after">info</mat-icon></label>
+      <input type="number" pattern="[0-9]*" [(ngModel)]="commercialassestvalue" required (input)="onInputChange('commercialassestvalue');handleNumericInput($event, 'commercialassestvalue', 10000000)">
+      <p *ngIf="commercialassetvalueempty"   style="color:red;    font-size: small;
+">*this field is required to fill</p>
+
+    </div>
+    
+    <div class="label">
+      <label>Enter Luxury Asset Value<span style="color: red;">*</span> <mat-icon class="infotooltip"
+            matTooltip="Enter the total value of luxury items (e.g., cars, jewelry, collectibles)."  matTooltipPosition="after">info</mat-icon></label>
+      <input type="number" pattern="[0-9]*" [(ngModel)]="luxurayassestvalue" required (input)="onInputChange('luxurayassestvalue');handleNumericInput($event, 'luxurayassestvalue', 10000000)">
+      <p *ngIf="luxurayassetvalueempty"   style="color:red;    font-size: small;
+">*this field is required to fill</p>
+
+    </div>
+
+
+    <div class="label">
+      <label>Enter Bank Asset Value<span style="color: red;">*</span> <mat-icon class="infotooltip"   
+        matTooltip="Enter the total amount you have in bank accounts, including savings and fixed deposits"  matTooltipPosition="after">info</mat-icon></label>
+      <input type="number" pattern="[0-9]*" [(ngModel)]="bankassestvalue" required (input)="onInputChange('bankassestvalue');handleNumericInput($event, 'bankassestvalue', 10000000)" >
+     <p *ngIf="bankassetvalueempty"   style="color:red;    font-size: small;">*this field is required to fill</p>
+
+    </div>
+
+    <div class="continue_buton" style=" top: 50rem; left: 600px; position: absolute;">
+        <button class="button" type="submit" style="width: 132%;" (click)="continue()">Continue</button>
+      </div>
+
+</diV>
+
+<!-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------->
+  
+
+<!---------------------------------------LoanDetails--------------------------------------------------------------->
+  <div *ngIf="step === 6" class="loanamount income_annum" style="    margin-left: 23rem;
+    margin-top: 5rem;">
+    <div class="label">
+      <label>Enter Loan Amount<span style="color: red;">*</span> <mat-icon class="infotooltip" 
+           matTooltip="Enter the Loan Amount "  matTooltipPosition="after">info</mat-icon></label>
+      <input type="number" pattern="[0-9]*" [(ngModel)]="loanamount" required (input)="onInputChange('loanamount');handleNumericInput($event, 'loanamount', 10000000)">
+      <p *ngIf="loanamountempty"   style="color:red;    font-size: small;
+">*this field is required to fill</p>
+
+    </div>
+
+    <div class="label">
+      <label>Enter Loan Term (months)<span style="color: red;">*</span> <mat-icon class="infotooltip" 
+         matTooltip="Loan terms u want"  matTooltipPosition="after">info</mat-icon></label>
+      <input type="number" pattern="[0-9]*" [(ngModel)]="loanterm" required (input)="onInputChange('loanterm');handleNumericInput($event, 'loanterm', 40)">
+      <p *ngIf="loantermempty"   style="color:red;    font-size: small;
+">*this field is required to fill</p>
+
+    </div>
+    <div class="continue_buton" style="margin-left: 18rem;
+    margin-top: 2rem;
+    position: relative;
+    left: -152px;">
+      <button class="button" (click)="continue()">Continue</button>
+    </div>
+  </div>
+  
+  <!---------------------------------------------------------------------------------------------------------------------------------------------------------------------->
+
+
+<!------------------------------------------Information Page-------------------------------------------------->
+<div class="review-container"  *ngIf="showDetails">
+  <h2>Here is the information you told us, please review before the calculation</h2>
+  
+  <div class="section">
+    <h3>About you</h3>
+    <div class="review-row">
+      <div class="review-label">Date of birth</div>
+      <div class="review-value">{{ dateofbirth}}</div>
+    </div>
+    <div class="review-row">
+      <div class="review-label">Number of applicants</div>
+      <div class="review-value">{{ no_of_dependents_seleted }}</div>
+    </div>
+    <div class="review-row">
+      <div class="review-label">Education</div>
+      <div class="review-value">{{ graduated_detail }}</div>
+    </div>
+    <div class="review-row">
+      <div class="review-label">Self Employed</div>
+      <div class="review-value">{{ self_employeddetail}}</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Loan Details</h3>
+    <div class="review-row">
+      <div class="review-label">Loan Amount</div>
+      <div class="review-value">€{{ loanamount }}</div>
+    </div>
+    <div class="review-row">
+      <div class="review-label">Loan Term</div>
+      <div class="review-value">{{ loanterm}} years</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Income and Assets</h3>
+     <div class="review-row">
+      <div class="review-label">Annual Income</div>
+      <div class="review-value">€{{ Annualincome }}</div>
+    </div>
+    <div class="review-row">
+      <div class="review-label">CIBIL Score</div>
+      <div class="review-value">{{ cibilscore}}</div>
+    </div>
+    <div class="review-row">
+      <div class="review-label">Residential Assets Value</div>
+      <div class="review-value">€{{ residentialassetvalue }}</div>
+    </div>
+    <div class="review-row">
+      <div class="review-label">Commercial Assets Value</div>
+      <div class="review-value">€{{ commercialassestvalue}}</div>
+    </div>
+    <div class="review-row">
+      <div class="review-label">Luxury Assets Value</div>
+      <div class="review-value">€{{ luxurayassestvalue }}</div>
+    </div>
+    <div class="review-row">
+      <div class="review-label">Bank Asset Value</div>
+      <div class="review-value">€{{ bankassestvalue}}</div>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="edit-btn" (click)="edit()" >Edit Information</button>
+    <button class="confirm-btn" (click)="submit()">Confirm and Continue</button>
+  </div>
+</div>
+
+<!------------------------------------------------------------------------------------------------------------------------------------------------------------------------------>
+
+
+<!-----------------------------------------------Final Result------------------------------------------------------------------------------>
+<div class="modal-overlay" *ngIf="hasresult">
+  <div class="modal">
+    <div class="approved" *ngIf="Loanpredict">
+      <h3>✅ Yes, your loan can be approved</h3>
+      <p>You are eligible based on the information provided.</p>
+    </div>
+    <div class="rejected" *ngIf="!Loanpredict">
+      <h3>❌ Sorry, your loan is rejected</h3>
+      <p>Please contact your bank for further assistance and information.</p>
+    </div>
+    <button class="close-button"  (click)="reload()" >Close</button>
+  </div>
+</div>
+
+<!------------------------------------------------------------------------------------------------------------------------------------------------------------------>
