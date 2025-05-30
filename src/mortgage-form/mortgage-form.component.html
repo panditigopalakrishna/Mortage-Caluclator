@@ -175,7 +175,7 @@
     <input type="number" 
         class="annual_income" 
         [(ngModel)]="Annualincome" 
-        (input)="onInputChange('annualincome');handleNumericInput($event, 'Annualincome', 10000000)"
+        (input)="onInputChange('annualincome');handleNumericInput($event, 'Annualincome', 1000000000)"
         pattern="[0-9]*"
         required >
     <p *ngIf="annualincomeempty"   style="color:red;    font-size: small;
@@ -185,7 +185,7 @@
     <div class="label">
       <label>Enter CIBIL Score<span style="color: red;">*</span> <mat-icon class="infotooltip"   
          matTooltip="Enter your latest CIBIL credit score (typically between 300 and 900)."  matTooltipPosition="after">info</mat-icon></label>
-      <input type="number" pattern="[0-9]*" [(ngModel)]="cibilscore" (input)="onInputChange('cibilscore');handleNumericInput($event, 'cibilscore', 999)">
+      <input type="number" pattern="[0-9]*" [(ngModel)]="cibilscore" (input)="onInputChange('cibilscore');handleNumericInput($event, 'cibilscore', 900)">
       <p *ngIf="cibilscoreempty"   style="color:red;    font-size: small;
 ">*this field is required to fill</p>
     </div>
@@ -193,7 +193,7 @@
     <div class="label">
       <label>Enter Residential Asset Value<span style="color: red;">*</span> <mat-icon class="infotooltip"  
          matTooltip="Enter the estimated current value of any residential properties you own."  matTooltipPosition="after">info</mat-icon></label>
-      <input type="number" pattern="[0-9]*" [(ngModel)]="residentialassetvalue" required (input)="onInputChange('residentialassetvalue');handleNumericInput($event, 'residentialassetvalue', 10000000)">
+      <input type="number" pattern="[0-9]*" [(ngModel)]="residentialassetvalue" required (input)="onInputChange('residentialassetvalue');handleNumericInput($event, 'residentialassetvalue', 1000000000)">
            <p *ngIf="residentialassetvalueempty"   style="color:red;    font-size: small;
 ">*this field is required to fill</p>
 
@@ -202,7 +202,7 @@
      <div class="label">
       <label>Enter Commercial Asset Value<span style="color: red;">*</span> <mat-icon class="infotooltip"   
          matTooltip="Enter the value of any commercial properties or assets you possess."  matTooltipPosition="after">info</mat-icon></label>
-      <input type="number" pattern="[0-9]*" [(ngModel)]="commercialassestvalue" required (input)="onInputChange('commercialassestvalue');handleNumericInput($event, 'commercialassestvalue', 10000000)">
+      <input type="number" pattern="[0-9]*" [(ngModel)]="commercialassestvalue" required (input)="onInputChange('commercialassestvalue');handleNumericInput($event, 'commercialassestvalue', 1000000000)">
       <p *ngIf="commercialassetvalueempty"   style="color:red;    font-size: small;
 ">*this field is required to fill</p>
 
@@ -211,7 +211,7 @@
     <div class="label">
       <label>Enter Luxury Asset Value<span style="color: red;">*</span> <mat-icon class="infotooltip"
             matTooltip="Enter the total value of luxury items (e.g., cars, jewelry, collectibles)."  matTooltipPosition="after">info</mat-icon></label>
-      <input type="number" pattern="[0-9]*" [(ngModel)]="luxurayassestvalue" required (input)="onInputChange('luxurayassestvalue');handleNumericInput($event, 'luxurayassestvalue', 10000000)">
+      <input type="number" pattern="[0-9]*" [(ngModel)]="luxurayassestvalue" required (input)="onInputChange('luxurayassestvalue');handleNumericInput($event, 'luxurayassestvalue', 1000000000)">
       <p *ngIf="luxurayassetvalueempty"   style="color:red;    font-size: small;
 ">*this field is required to fill</p>
 
@@ -221,7 +221,7 @@
     <div class="label">
       <label>Enter Bank Asset Value<span style="color: red;">*</span> <mat-icon class="infotooltip"   
         matTooltip="Enter the total amount you have in bank accounts, including savings and fixed deposits"  matTooltipPosition="after">info</mat-icon></label>
-      <input type="number" pattern="[0-9]*" [(ngModel)]="bankassestvalue" required (input)="onInputChange('bankassestvalue');handleNumericInput($event, 'bankassestvalue', 10000000)" >
+      <input type="number" pattern="[0-9]*" [(ngModel)]="bankassestvalue" required (input)="onInputChange('bankassestvalue');handleNumericInput($event, 'bankassestvalue', 1000000000)" >
      <p *ngIf="bankassetvalueempty"   style="color:red;    font-size: small;">*this field is required to fill</p>
 
     </div>
@@ -241,7 +241,7 @@
     <div class="label">
       <label>Enter Loan Amount<span style="color: red;">*</span> <mat-icon class="infotooltip" 
            matTooltip="Enter the Loan Amount "  matTooltipPosition="after">info</mat-icon></label>
-      <input type="number" pattern="[0-9]*" [(ngModel)]="loanamount" required (input)="onInputChange('loanamount');handleNumericInput($event, 'loanamount', 10000000)">
+      <input type="number" pattern="[0-9]*" [(ngModel)]="loanamount" required (input)="onInputChange('loanamount');handleNumericInput($event, 'loanamount', 1000000000)">
       <p *ngIf="loanamountempty"   style="color:red;    font-size: small;
 ">*this field is required to fill</p>
 
@@ -250,7 +250,7 @@
     <div class="label">
       <label>Enter Loan Term (months)<span style="color: red;">*</span> <mat-icon class="infotooltip" 
          matTooltip="Loan terms u want"  matTooltipPosition="after">info</mat-icon></label>
-      <input type="number" pattern="[0-9]*" [(ngModel)]="loanterm" required (input)="onInputChange('loanterm');handleNumericInput($event, 'loanterm', 40)">
+      <input type="number" pattern="[0-9]*" [(ngModel)]="loanterm" required (input)="onInputChange('loanterm');handleNumericInput($event, 'loanterm', 500)">
       <p *ngIf="loantermempty"   style="color:red;    font-size: small;
 ">*this field is required to fill</p>
 
@@ -347,7 +347,7 @@
     </div>
     <div class="rejected" *ngIf="!Loanpredict">
       <h3>❌ Sorry, your loan is rejected</h3>
-      <p>Please contact your bank for further assistance and information.</p>
+      <p>Please contact the bank for further assistance and information.</p>
     </div>
     <button class="close-button"  (click)="reload()" >Close</button>
   </div>
