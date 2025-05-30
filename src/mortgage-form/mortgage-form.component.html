@@ -92,7 +92,7 @@
   </div>
 
   <div class="continue-button" style="margin-top: 6rem;">
-    <button class="button" (click)="continue()">Continue</button>
+    <button class="button" (click)="continue()" [disabled]="no_of_dependents_seleted==null">Continue</button>
   </div>
 </div>
 <!----------------------------------------------------------------------------------------------------------------------------------------------------------------->
@@ -169,11 +169,9 @@
 <diV *ngIf="step===5" class="income_annum" style="    margin-left: 20rem;
     margin-top: 5rem;">
     <div class="label">
-    <label>Enter Annual Income</label>
-    <mat-icon style="position: absolute;
-    left: 539px;
-    top: 234px;
-    font-size: 13px;"    matTooltip="Tooltips in Angular"  matTooltipPosition="after">info</mat-icon>
+    <label>Enter Annual Income<span style="color: red;">*</span>  
+      <mat-icon class="infotooltip"    matTooltip="Enter your total gross annual income before taxes."  matTooltipPosition="after">info</mat-icon></label>
+   
     <input type="number" 
         class="annual_income" 
         [(ngModel)]="Annualincome" 
@@ -185,14 +183,16 @@
 
     </div>
     <div class="label">
-      <label>Enter CIBIL Score</label>
+      <label>Enter CIBIL Score<span style="color: red;">*</span> <mat-icon class="infotooltip"   
+         matTooltip="Enter your latest CIBIL credit score (typically between 300 and 900)."  matTooltipPosition="after">info</mat-icon></label>
       <input type="number" pattern="[0-9]*" [(ngModel)]="cibilscore" (input)="onInputChange('cibilscore');handleNumericInput($event, 'cibilscore', 999)">
       <p *ngIf="cibilscoreempty"   style="color:red;    font-size: small;
 ">*this field is required to fill</p>
     </div>
 
     <div class="label">
-      <label>Enter Residential Asset Value</label>
+      <label>Enter Residential Asset Value<span style="color: red;">*</span> <mat-icon class="infotooltip"  
+         matTooltip="Enter the estimated current value of any residential properties you own."  matTooltipPosition="after">info</mat-icon></label>
       <input type="number" pattern="[0-9]*" [(ngModel)]="residentialassetvalue" required (input)="onInputChange('residentialassetvalue');handleNumericInput($event, 'residentialassetvalue', 10000000)">
            <p *ngIf="residentialassetvalueempty"   style="color:red;    font-size: small;
 ">*this field is required to fill</p>
@@ -200,7 +200,8 @@
     </div>
 
      <div class="label">
-      <label>Enter Commercial Asset Value</label>
+      <label>Enter Commercial Asset Value<span style="color: red;">*</span> <mat-icon class="infotooltip"   
+         matTooltip="Enter the value of any commercial properties or assets you possess."  matTooltipPosition="after">info</mat-icon></label>
       <input type="number" pattern="[0-9]*" [(ngModel)]="commercialassestvalue" required (input)="onInputChange('commercialassestvalue');handleNumericInput($event, 'commercialassestvalue', 10000000)">
       <p *ngIf="commercialassetvalueempty"   style="color:red;    font-size: small;
 ">*this field is required to fill</p>
@@ -208,7 +209,8 @@
     </div>
     
     <div class="label">
-      <label>Enter Luxury Asset Value</label>
+      <label>Enter Luxury Asset Value<span style="color: red;">*</span> <mat-icon class="infotooltip"
+            matTooltip="Enter the total value of luxury items (e.g., cars, jewelry, collectibles)."  matTooltipPosition="after">info</mat-icon></label>
       <input type="number" pattern="[0-9]*" [(ngModel)]="luxurayassestvalue" required (input)="onInputChange('luxurayassestvalue');handleNumericInput($event, 'luxurayassestvalue', 10000000)">
       <p *ngIf="luxurayassetvalueempty"   style="color:red;    font-size: small;
 ">*this field is required to fill</p>
@@ -217,13 +219,14 @@
 
 
     <div class="label">
-      <label>Enter Bank Asset Value</label>
+      <label>Enter Bank Asset Value<span style="color: red;">*</span> <mat-icon class="infotooltip"   
+        matTooltip="Enter the total amount you have in bank accounts, including savings and fixed deposits"  matTooltipPosition="after">info</mat-icon></label>
       <input type="number" pattern="[0-9]*" [(ngModel)]="bankassestvalue" required (input)="onInputChange('bankassestvalue');handleNumericInput($event, 'bankassestvalue', 10000000)" >
      <p *ngIf="bankassetvalueempty"   style="color:red;    font-size: small;">*this field is required to fill</p>
 
     </div>
 
-    <div class="continue_buton" style=" top: 48rem; left: 600px; position: absolute;">
+    <div class="continue_buton" style=" top: 50rem; left: 600px; position: absolute;">
         <button class="button" type="submit" style="width: 132%;" (click)="continue()">Continue</button>
       </div>
 
@@ -236,7 +239,8 @@
   <div *ngIf="step === 6" class="loanamount income_annum" style="    margin-left: 23rem;
     margin-top: 5rem;">
     <div class="label">
-      <label>Enter Loan Amount</label>
+      <label>Enter Loan Amount<span style="color: red;">*</span> <mat-icon class="infotooltip" 
+           matTooltip="Enter the Loan Amount "  matTooltipPosition="after">info</mat-icon></label>
       <input type="number" pattern="[0-9]*" [(ngModel)]="loanamount" required (input)="onInputChange('loanamount');handleNumericInput($event, 'loanamount', 10000000)">
       <p *ngIf="loanamountempty"   style="color:red;    font-size: small;
 ">*this field is required to fill</p>
@@ -244,7 +248,8 @@
     </div>
 
     <div class="label">
-      <label>Enter Loan Term (months)</label>
+      <label>Enter Loan Term (months)<span style="color: red;">*</span> <mat-icon class="infotooltip" 
+         matTooltip="Loan terms u want"  matTooltipPosition="after">info</mat-icon></label>
       <input type="number" pattern="[0-9]*" [(ngModel)]="loanterm" required (input)="onInputChange('loanterm');handleNumericInput($event, 'loanterm', 40)">
       <p *ngIf="loantermempty"   style="color:red;    font-size: small;
 ">*this field is required to fill</p>

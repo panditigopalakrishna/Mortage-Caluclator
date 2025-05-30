@@ -391,5 +391,10 @@
   color: #666666;          
   cursor: not-allowed;
 }
-
+.infotooltip{
+  font-size: 13px;
+  vertical-align: -webkit-baseline-middle; 
+  cursor: pointer; 
+  margin-left: 2px;
+}
 

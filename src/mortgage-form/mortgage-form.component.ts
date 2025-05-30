@@ -210,7 +210,7 @@ if (this.step === 2) {
 Jsoncreation(){
   const sample_data = [{
     " no_of_dependents": this.no_of_dependents_seleted,
-    " education": this.graduated_detail==='yes'?1:0,
+    " education": this.graduated_detail==='yes'?0:1,
     " self_employed": this.self_employeddetail==='yes'?1:0,
     " income_annum": this.Annualincome,
     " loan_amount": this.loanamount,
