@@ -30,7 +30,7 @@ export class MortgageFormComponent {
 constructor(private loanservice:LoanService,private ngx:NgxUiLoaderService){}
 icons=freeSet;
 showbackarrow:boolean=false;
-no_of_dependents=[0,1,2,3,4,5];
+no_of_dependents=[0,1,2,3,4,5,6,7,5];
 no_of_dependents_seleted:number|null=null;
 step=0;
 stepsize=5;
